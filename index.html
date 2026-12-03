@@ -8,7 +8,7 @@
 <!-- External assets: Google Fonts -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Great+Vibes&family=Nunito:wght@400;600;700&family=Playfair+Display:wght@500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Great+Vibes&family=Nunito:wght@400;600;700&family=Playfair+Display:ital,wght@0,500;0,600;1,500;1,600&display=swap" rel="stylesheet">
 <style>
 :root{--ivory:#FFF8F4;--blush:#F6E4E2;--rose:#C9566B;--wine:#5A1426;--deep:#2E0912;--gold:#C9A45C;--goldl:#E9D5A6;--ink:#4A1A26;
 --script:"Great Vibes","Segoe Script","Brush Script MT",cursive;--serif:"Playfair Display",Georgia,serif;--body:"Cormorant Garamond",Georgia,"Times New Roman",serif;--sans:"Nunito",system-ui,-apple-system,"Segoe UI",sans-serif;
@@ -36,6 +36,9 @@ section{position:relative;padding:72px 22px;max-width:100%}
 /* reveal */
 .rv{opacity:0;transform:translateY(22px);transition:opacity .9s ease,transform .9s cubic-bezier(.2,.7,.2,1)}
 .rv.in{opacity:1;transform:none}
+
+/* clean readable capital A inside script names */
+.fix-a{font-family:var(--serif);font-style:italic;font-weight:500;font-size:.86em;letter-spacing:-.02em;margin-right:-.03em;display:inline-block}
 
 /* intro */
 .intro{position:fixed;inset:0;z-index:100;display:grid;place-items:center;overflow:hidden;background:var(--blush);transition:opacity .5s ease .1s}
@@ -159,7 +162,7 @@ body:not(.ready) .hero .rv{opacity:0}
 .card{position:relative;background:#fff;border-radius:22px;padding:34px 24px;box-shadow:0 14px 40px #5a142620}
 .card::before{content:"";position:absolute;inset:10px;border:1px solid var(--goldl);border-radius:14px;pointer-events:none}
 .card .lbl{color:var(--rose);margin-bottom:12px;display:block}
-.div{display:block;width:90px;height:12px;margin:18px auto;background:radial-gradient(circle,var(--gold) 3px,transparent 3.5px) center/12px 12px repeat-x}
+.div{display:block;width:90px;height:12px;margin:28px auto;background:radial-gradient(circle,var(--gold) 3px,transparent 3.5px) center/12px 12px repeat-x}
 .person{margin-top:28px}
 .arch{width:min(240px,70vw);aspect-ratio:3/4;margin:0 auto 18px;border-radius:999px 999px 14px 14px;overflow:hidden;border:2px solid var(--gold);padding:6px;background:#fff;box-shadow:0 10px 28px #5a142633}
 .arch img{width:100%;height:100%;object-fit:cover;border-radius:999px 999px 8px 8px}
@@ -177,11 +180,15 @@ body:not(.ready) .hero .rv{opacity:0}
 .ev h3{font:600 1.25rem var(--serif);color:var(--wine)}
 .ev p{font-size:1.1rem}.ev .ev-venue{font-weight:600;margin-top:4px}.ev a{display:inline-block;margin-top:6px;color:var(--rose);font-weight:600}
 /* venue */
-.map{margin:26px auto;border:2px solid var(--wine);border-radius:16px;overflow:hidden;background:#f3e7e3;max-width:420px}
+.vblock{margin-top:26px}
+.vblock:first-child{margin-top:18px}
+.vtag{color:var(--rose);margin-bottom:8px;display:block}
+.vdt{font:500 1.05rem/1.4 var(--body);color:var(--wine);opacity:.85;margin-bottom:6px}
+.map{margin:20px auto;border:2px solid var(--wine);border-radius:16px;overflow:hidden;background:#f3e7e3;max-width:420px}
 .map svg{display:block;width:100%;height:auto}
 .vt{font-size:1.2rem}
 .acts{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:20px}
-/* countdown + blessing card (replaces couple photos) */
+/* countdown + blessing card */
 .cd{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:26px 0}
 .cd div{background:#ffffff14;border:1px solid #ffffff30;border-radius:12px;padding:12px 2px}
 .cd b{display:block;font:600 clamp(1.4rem,7.5vw,2rem)/1.1 var(--serif);font-variant-numeric:tabular-nums}
@@ -283,11 +290,8 @@ fieldset{border:0;padding:0;display:flex;gap:10px;flex-wrap:wrap}
 </div></section>
 
 <section id="venue" style="background:linear-gradient(#fff8f4,#f9e8e6)"><div class="wrap">
-  <h2 class="rv">Venue</h2>
-  <p class="vt rv" id="vn" style="margin-top:12px;font-weight:600"></p>
-  <p class="vt rv" id="va"></p>
-  <div class="map rv"><svg viewBox="0 0 400 240" role="img" aria-label="Decorative map illustration"><rect width="400" height="240" fill="#f3e7e3"/><g fill="none" stroke="#fff" stroke-linecap="round"><path d="M-10 70 C120 90 200 30 410 60" stroke-width="14"/><path d="M60 -10 C90 90 140 160 120 250" stroke-width="12"/><path d="M-10 190 C100 170 260 220 410 170" stroke-width="10"/><path d="M290 -10 C270 80 330 150 310 250" stroke-width="9"/></g><g fill="none" stroke="#e5c9c6" stroke-width="2"><path d="M-10 70 C120 90 200 30 410 60"/><path d="M60 -10 C90 90 140 160 120 250"/></g><rect x="150" y="100" width="70" height="40" rx="6" fill="#e8cfcb"/><path d="M215 78a22 22 0 1 1 .1 0L215 128z" transform="translate(-15 -8)" fill="#c0283e"/><circle cx="200" cy="70" r="8" fill="#fff"/></svg></div>
-  <div class="acts"><a class="btn" id="dir" hidden target="_blank" rel="noopener">Get Directions</a></div>
+  <h2 class="rv">Venues</h2>
+  <div id="venue-list"></div>
   <p class="demo" id="dress"></p>
 </div></section>
 
@@ -348,7 +352,7 @@ const WEDDING_CONFIG = {
   eventsDefaultToMainVenue: true,
   events: [
     {
-      name: "Wedding Ceremony",
+      name: "Nikah Ceremony",
       date: "2026-12-27",
       time: "13:30",
       durationMin: 180,
@@ -374,7 +378,17 @@ const C=WEDDING_CONFIG, $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=
 const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
 const safeUrl=u=>{try{const x=new URL(u);return /^https?:$/.test(x.protocol)?x.href:null}catch(e){return null}};
 const demo=C.mode==="demo", RM=matchMedia("(prefers-reduced-motion: reduce)").matches;
-const set=(id,t)=>{const e=document.getElementById(id);if(!t){e.hidden=true;e.textContent="";return}e.textContent=t};
+const set=(id,t)=>{const e=document.getElementById(id);if(!e)return;if(!t){e.hidden=true;e.textContent="";return}e.textContent=t};
+
+/* helper to render readable capital A in script font */
+function setScriptText(node, text){
+  node.textContent = "";
+  String(text || "").split(/(A)/).forEach(part => {
+    if (part === "A") node.append(el("span", "fix-a", "A"));
+    else if (part) node.append(document.createTextNode(part));
+  });
+}
+
 // theme
 const r=document.documentElement.style,T=C.theme;
 r.setProperty("--ivory",T.background);r.setProperty("--deep",T.backgroundDeep);r.setProperty("--gold",T.accent);r.setProperty("--goldl",T.accentLight);r.setProperty("--ink",T.text);r.setProperty("--wine",T.muted);
@@ -389,9 +403,14 @@ const target=inst(C.weddingDate,C.weddingTime,C.timeZone);
 const missing=[];if(!C.bride)missing.push("bride");if(!C.groom)missing.push("groom");if(target==null)missing.push("valid weddingDate/weddingTime");
 if(!demo&&missing.length){const n=$("#notice");n.hidden=false;n.textContent="Invitation details incomplete: "+missing.join(", ")}
 
-/* ---- names / hero ---- */
+/* ---- names / hero & footer ---- */
 const pair=C.nameOrder==="bride-first"?[C.bride,C.groom]:[C.groom,C.bride];
-function names(node){node.textContent="";if(pair[0]){node.append(el("span","n",pair[0]))}if(pair[0]&&pair[1])node.append(el("span","amp","&"));if(pair[1])node.append(el("span","n",pair[1]))}
+function names(node){
+  node.textContent="";
+  if(pair[0]){const s=el("span","n");setScriptText(s,pair[0]);node.append(s)}
+  if(pair[0]&&pair[1])node.append(el("span","amp","&"));
+  if(pair[1]){const s=el("span","n");setScriptText(s,pair[1]);node.append(s)}
+}
 names($("#names"));names($("#names2"));
 set("bless",C.blessingLine);set("sub",C.heroSubtitle);
 const dateStr=target!=null?fmt(target,{weekday:"long",day:"numeric",month:"long",year:"numeric"}):"";
@@ -415,17 +434,38 @@ if(RM||!cv.getContext)doReveal();else{
 }
 $("#rev").onclick=doReveal;
 
-/* ---- invitation + couple ---- */
+/* ---- invitation + couple + Nikah & Walima details ---- */
 if(C.invitationMessage)$("#msg").textContent=C.invitationMessage;
 const pe=$("#people");
-function mini(l,m,sub,script){const d=el("div","mini");d.append(el("span","lbl",l));if(m)d.append(el("div",script?"pname":"mv",m));if(sub)d.append(el("p",null,sub));return d}
+function mini(l,m,sub,script){
+  const d=el("div","mini");
+  d.append(el("span","lbl",l));
+  if(m){
+    const val=el("div",script?"pname":"mv");
+    if(script)setScriptText(val,m);else val.textContent=m;
+    d.append(val);
+  }
+  if(sub)d.append(el("p",null,sub));
+  return d;
+}
 const gm=C.groom&&mini("Groom",C.groom,[C.groomParents,C.groomBio].filter(Boolean).join(" · "),1),bm=C.bride&&mini("Bride",C.bride,[C.brideParents,C.brideBio].filter(Boolean).join(" · "),1);
 (C.nameOrder==="bride-first"?[bm,gm]:[gm,bm]).filter(Boolean).forEach((n,i)=>{if(i)pe.append(el("p","and","and"));pe.append(n)});
-if(target!=null)$("#dtv").append(mini("Date & Time",fmt(target,{weekday:"long",day:"numeric",month:"long",year:"numeric"})+" at "+fmt(target,{hour:"numeric",minute:"2-digit",hour12:true}).toUpperCase()));
-if(C.venueName)$("#dtv").append(mini("Venue",C.venueName,C.venueAddress));
 
-/* ---- events ---- */
 const evs=(C.events&&C.events.length?C.events:[]).map(e=>Object.assign({},e));
+const dtv=$("#dtv");
+if(evs.length){
+  evs.forEach(e=>{
+    const t=inst(e.date,e.time,C.timeZone);
+    const dtText=t!=null?fmt(t,{weekday:"long",day:"numeric",month:"long",year:"numeric"})+" at "+fmt(t,{hour:"numeric",minute:"2-digit",hour12:true}).toUpperCase():"";
+    const loc=[e.venue||(C.eventsDefaultToMainVenue?C.venueName:""),e.address||(!e.venue?C.venueAddress:"")].filter(Boolean).join(", ");
+    dtv.append(mini(e.name||"Ceremony",dtText,loc));
+  });
+}else{
+  if(target!=null)dtv.append(mini("Date & Time",fmt(target,{weekday:"long",day:"numeric",month:"long",year:"numeric"})+" at "+fmt(target,{hour:"numeric",minute:"2-digit",hour12:true}).toUpperCase()));
+  if(C.venueName)dtv.append(mini("Venue",C.venueName,C.venueAddress));
+}
+
+/* ---- event timeline ---- */
 const tl=$("#tl");
 evs.forEach(e=>{
   const t=inst(e.date,e.time,C.timeZone),c=el("div","ev rv");
@@ -452,10 +492,38 @@ function ics(){const L=["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//Bellevoire St
   L.push("END:VCALENDAR");const b=new Blob([L.join("\r\n")+"\r\n"],{type:"text/calendar;charset=utf-8"}),a=document.createElement("a");a.href=URL.createObjectURL(b);a.download="wedding-invitation.ics";document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4e3)}
 $("#ics").onclick=ics;if(!evs.some(e=>inst(e.date,e.time,C.timeZone)!=null))$("#ics").hidden=true;
 
-/* ---- venue ---- */
-set("vn",C.venueName);set("va",C.venueAddress);set("dress",C.dressCode&&"Dress code: "+C.dressCode);
-const du=safeUrl(C.mapsUrl);if(du){const d=$("#dir");d.href=du;d.hidden=false}
-if(!C.venueName&&!C.venueAddress)$("#venue").hidden=true;
+/* ---- venues (both Nikah & Walima maps) ---- */
+const MAP_SVG='<svg viewBox="0 0 400 240" role="img" aria-label="Decorative map illustration"><rect width="400" height="240" fill="#f3e7e3"/><g fill="none" stroke="#fff" stroke-linecap="round"><path d="M-10 70 C120 90 200 30 410 60" stroke-width="14"/><path d="M60 -10 C90 90 140 160 120 250" stroke-width="12"/><path d="M-10 190 C100 170 260 220 410 170" stroke-width="10"/><path d="M290 -10 C270 80 330 150 310 250" stroke-width="9"/></g><g fill="none" stroke="#e5c9c6" stroke-width="2"><path d="M-10 70 C120 90 200 30 410 60"/><path d="M60 -10 C90 90 140 160 120 250"/></g><rect x="150" y="100" width="70" height="40" rx="6" fill="#e8cfcb"/><path d="M215 78a22 22 0 1 1 .1 0L215 128z" transform="translate(-15 -8)" fill="#c0283e"/><circle cx="200" cy="70" r="8" fill="#fff"/></svg>';
+const vlist=$("#venue-list");
+const venues=evs.length?evs.map(e=>({
+  title:e.name||"Ceremony",
+  time:inst(e.date,e.time,C.timeZone),
+  name:e.venue||(C.eventsDefaultToMainVenue?C.venueName:""),
+  address:e.address||(!e.venue?C.venueAddress:""),
+  mapsUrl:e.mapsUrl||(!e.venue?C.mapsUrl:"")
+})).filter(v=>v.name||v.address):((C.venueName||C.venueAddress)?[{title:"Wedding Venue",time:target,name:C.venueName,address:C.venueAddress,mapsUrl:C.mapsUrl}]:[]);
+
+venues.forEach((v,idx)=>{
+  if(idx>0)vlist.append(el("span","div rv"));
+  const blk=el("div","vblock rv");
+  blk.append(el("span","lbl vtag",v.title));
+  if(v.time!=null){
+    blk.append(el("p","vdt",fmt(v.time,{weekday:"long",day:"numeric",month:"long",year:"numeric"})+" · "+fmt(v.time,{hour:"numeric",minute:"2-digit",hour12:true}).toUpperCase()));
+  }
+  if(v.name){const vn=el("p","vt",v.name);vn.style.fontWeight="600";blk.append(vn)}
+  if(v.address)blk.append(el("p","vt",v.address));
+  const m=el("div","map");m.innerHTML=MAP_SVG;blk.append(m);
+  const du=safeUrl(v.mapsUrl);
+  if(du){
+    const acts=el("div","acts");
+    const a=el("a","btn","Get Directions");
+    a.href=du;a.target="_blank";a.rel="noopener";
+    acts.append(a);blk.append(acts);
+  }
+  vlist.append(blk);
+});
+set("dress",C.dressCode&&"Dress code: "+C.dressCode);
+if(!venues.length)$("#venue").hidden=true;
 
 /* ---- countdown ---- */
 const cd=$("#cd");
